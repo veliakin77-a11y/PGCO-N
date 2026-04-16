@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PigeonCoin GOD MODE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--card:#0f172a;--accent:#f59e0b;--text:#e5e7eb;--muted:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;background:radial-gradient(circle at top,#0f172a,#020617);color:var(--text);overflow-x:hidden}
+header{padding:18px 20px;text-align:center;position:sticky;top:0;background:rgba(2,6,23,.6);backdrop-filter:blur(10px);border-bottom:1px solid #1f2937;z-index:10}
+.hero{text-align:center;position:relative;padding:110px 20px 40px}
+.hero img{width:200px;position:absolute;top:10px;left:-220px;animation:fly 10s linear infinite}
+@keyframes fly{0%{left:-220px}100%{left:110%}}
+.hero h1{font-size:56px;margin:10px 0}
+.hero p{color:var(--muted);max-width:700px;margin:0 auto 16px}
+.section{padding:70px 20px;max-width:1100px;margin:auto}
+.btn{display:inline-block;margin:8px;padding:14px 26px;background:var(--accent);color:#000;border-radius:12px;text-decoration:none;font-weight:800;box-shadow:0 0 20px rgba(245,158,11,.5);transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 30px rgba(245,158,11,.8)}
+.copy{cursor:pointer;background:#1e293b;padding:10px 12px;border-radius:10px;display:inline-block;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);padding:28px;border-radius:22px;clip-path:polygon(0 12%,12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%);border:1px solid #1e293b;transition:.35s;opacity:0;transform:translateY(30px)}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-6px) scale(1.03)}
+.progress{background:#1e293b;border-radius:999px;overflow:hidden;height:10px;margin-top:10px}
+.progress>div{height:10px;background:var(--accent);width:42%}
+.counter{font-size:28px;font-weight:800}
+.badges span{display:inline-block;border:1px solid #374151;border-radius:999px;padding:6px 10px;margin:4px;color:#cbd5e1}
+.toast{position:fixed;bottom:20px;right:20px;background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(20px);transition:.3s}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{text-align:center;padding:40px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+<strong>🐦 PigeonCoin</strong>
+</header>
+
+<section class="hero">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Feral_pigeon_in_flight.jpg" alt="pigeon">
+<h1>Fly Beyond Limits 🚀</h1>
+<p>Decentralized incubation ecosystem funding founders with community-driven capital.</p>
+<div class="badges"><span>ERC-20</span><span>0% Tax</span><span>100B Supply</span></div>
+<div class="copy" id="caBox" onclick="copyCA()">0xa84415b70b811383fd59d900f3b76e2a4dd3e87e</div>
+<div>
+<a class="btn" href="https://app.uniswap.org/#/swap?outputCurrency=0xa84415b70b811383fd59d900f3b76e2a4dd3e87e" target="_blank">Buy</a>
+<a class="btn" href="https://dexscreener.com/ethereum/0xa84415b70b811383fd59d900f3b76e2a4dd3e87e" target="_blank">Chart</a>
+</div>
+</section>
+
+<section class="section">
+<h2>🔥 Presale Momentum</h2>
+<div class="card show">
+<div class="counter" id="count">42% Filled</div>
+<div class="progress"><div></div></div>
+<p>Early buyers are entering fast. Next phase soon.</p>
+</div>
+</section>
+
+<section class="section grid">
+<div class="card">
+<h3>Tokenomics</h3>
+<p>Supply: 100B<br>Tax: 0% Buy / 0% Sell<br>Social Fund: 1%<br>Network: Ethereum</p>
+</div>
+<div class="card">
+<h3>Whitepaper V2</h3>
+<p>20% allocated to a Startup Funding Pool governed by community voting. Turning a token into an ecosystem.</p>
+</div>
+<div class="card">
+<h3>Execution Timeline</h3>
+<p>Foundation → Market → Ecosystem → Expansion → Authority</p>
+</div>
+</section>
+
+<section class="section">
+<h2>⏳ Next Phase Countdown</h2>
+<div class="card show">
+<div class="counter" id="timer">00:00:00</div>
+<p>Countdown to next funding round</p>
+</div>
+</section>
+
+<section class="section">
+<h2>Links</h2>
+<div>
+<a class="btn" href="https://etherscan.io/token/0xa84415b70b811383fd59d900f3b76e2a4dd3e87e" target="_blank">Etherscan</a>
+<a class="btn" href="https://app.uniswap.org/#/swap?outputCurrency=0xa84415b70b811383fd59d900f3b76e2a4dd3e87e" target="_blank">Uniswap</a>
+<a class="btn" href="https://dexscreener.com/ethereum/0xa84415b70b811383fd59d900f3b76e2a4dd3e87e" target="_blank">Dexscreener</a>
+</div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+<p>© 2026 PigeonCoin</p>
+</footer>
+
+<script>
+function copyCA(){navigator.clipboard.writeText('0xa84415b70b811383fd59d900f3b76e2a4dd3e87e');const el=document.getElementById('caBox');el.innerText='Copied!';setTimeout(()=>el.innerText='0xa84415b70b811383fd59d900f3b76e2a4dd3e87e',1200)}
+
+// Scroll reveal
+const cards=document.querySelectorAll('.card');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show')}})},{threshold:.2});
+cards.forEach(c=>obs.observe(c));
+
+// Countdown (6 hours)
+let end=Date.now()+6*60*60*1000;setInterval(()=>{let d=end-Date.now();if(d<0)d=0;let h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);document.getElementById('timer').innerText=`${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`},1000);
+
+// Fake buy feed
+const names=['0xA3...1F','0x9B...E2','0x7C...AA','0x55...D1'];
+setInterval(()=>{
+ const t=document.getElementById('toast');
+ const n=names[Math.floor(Math.random()*names.length)];
+ const amt=(Math.random()*0.2+0.01).toFixed(3);
+ t.innerText=`${n} bought ${amt} ETH`;
+ t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2500);
+},4000);
+</script>
+
+</body>
+</html>
